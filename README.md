@@ -30,6 +30,28 @@ WorkBuddy 客户端的签到其实就是两次普通 HTTP 调用：
 
 登录态复用本机 [workbuddy-free](https://github.com/linguo2625469/workbuddy2api-panel) 网关保存的 `auths/*.json`（默认 `~/Documents/workbuddy-gateway/auths`）。插件**只读**这些文件，不修改客户端、不启动客户端；网关转发请求时会把 token 续期写回，插件下次运行自动用新 token。
 
+## 快速自检
+
+不想装 DSH 也可以先用脚本验证登录态和接口是否通（只读，不改任何文件）：
+
+```bash
+node scripts/smoke.mjs           # 只查今日状态
+node scripts/smoke.mjs --claim   # 查状态 + 签到（已签会返回 10001，安全）
+```
+
+输出示例：
+
+```
+auth dir : C:\Users\you\Documents\workbuddy-gateway\auths
+base     : https://www.workbuddy.cn
+mode     : 只查状态
+
+账号 you (ddbe7bff…)  登录态到期：2026/12/28 22:00:00
+  今日：已签到  连签 10 天  今日 +100  累计 1000
+
+完成
+```
+
 ## 安装
 
 插件是标准的 DSH profile 插件（host half 走 Cordis，浏览器 half 走 `window.__ModuleLoader__`），安装分三步：
@@ -117,6 +139,7 @@ lib/workbuddy.js      纯逻辑：读登录态、查状态、签到（无 DSH �
 lib/index.js          host half：调度、状态落盘、面板 HTTP 路由
 lib/client.js         浏览器 half：注册 sidebar.footer.action 入口
 lib/page.html         面板页（无外部依赖，跟随系统深浅色）
+scripts/smoke.mjs     不带 DSH 的冒烟测试
 ```
 
 ## License
