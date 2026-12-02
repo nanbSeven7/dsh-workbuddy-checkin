@@ -1,0 +1,40 @@
+---
+name: Bug 反馈
+about: 签到没跑 / 面板打不开 / 报错
+title: "[Bug] "
+labels: bug
+---
+
+## 现象
+
+<!-- 一句话描述发生了什么，截图更好 -->
+
+## 期望
+
+<!-- 你期望它怎么做 -->
+
+## 环境
+
+- 系统：<!-- Windows 11 / macOS 14 … -->
+- DSH 版本：
+- 插件版本（package.json 里的 version）：
+- Node 版本（`node -v`）：
+- 账号数（`auths/*.json` 有几个）：
+
+## 日志
+
+`~/.dsh/workbuddy-checkin/checkin.log` 最后 20 行：
+
+```
+粘贴这里
+```
+
+`node scripts/smoke.mjs` 的输出（**注意先删掉 uid**）：
+
+```
+粘贴这里
+```
+
+## 补充
+
+<!-- 例如：9 点电脑是关机状态、网关没启动、公司网络要走代理 … -->

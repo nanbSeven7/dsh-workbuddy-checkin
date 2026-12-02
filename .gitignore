@@ -1,0 +1,26 @@
+# 依赖与运行时数据，不要提交
+node_modules/
+.pnpm-store/
+
+# 本机运行时状态（含账号 uid / 昵称，属于个人数据）
+state.json
+checkin.log
+*.log
+
+# 登录态文件绝对不要提交（含 accessToken / refreshToken）
+auths/
+*.credentials.json
+auth.json
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+
+# 打包产物
+*.tgz
+dist/

@@ -1,0 +1,5 @@
+# dsh-workbuddy-checkin 的 bundle patch。
+# 这里只让 Loader 认识 host half；浏览器那一半通过 package.json 的 dsh.client 声明被发现。
+- insert:
+    - id: workbuddy-checkin
+      name: dsh-workbuddy-checkin

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json.schemastore.org/github-issue-config.json",
+  "blank_issues_enabled": true,
+  "contact_links": [
+    {
+      "name": "WorkBuddy 客户端 / 网关问题",
+      "url": "https://github.com/linguo2625469/workbuddy2api-panel",
+      "about": "登录态、账号风控等与客户端本身相关的问题，请到上游项目反馈"
+    }
+  ]
+}
